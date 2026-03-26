@@ -1,0 +1,60 @@
+{
+  "name": "copy-without-comments",
+  "displayName": "Copy Without Comments",
+  "description": "一键复制选中代码，自动去除注释部分",
+  "version": "1.0.0",
+  "publisher": "openclaw",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openclaw/copy-without-comments"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages",
+    "Snippets"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "copyWithoutComments.copy",
+        "title": "复制选中代码（去除注释）"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "copyWithoutComments.copy",
+        "key": "ctrl+shift+c",
+        "when": "editorTextFocus && editorHasSelection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorHasSelection",
+          "command": "copyWithoutComments.copy",
+          "group": "1_modification"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vscode/vsce": "^3.7.1",
+    "eslint": "^8.0.0",
+    "typescript": "^5.3.0"
+  }
+}
